@@ -1,6 +1,6 @@
 # Overview
 Letterman aims to make hosting accessible to everyone. By using cloud servers Letterman can reduce cost compared to traditional hosting. In addition it puts the users in full control of their servers.
-![High level overview](https://www.github.com/Dakarun/letterman/main/docs/img/letterman-high-level.png)
+![High level overview](https://github.com/Dakarun/letterman/blob/main/docs/img/letterman-high-level.png)
 
 ## Provisioning Letterman
 ### Terraform
@@ -13,6 +13,7 @@ Letterman aims to make hosting accessible to everyone. By using cloud servers Le
 # Components
 ## API Server
 ### Launching a server
+![ERD](https://github.com/Dakarun/letterman/blob/main/docs/img/letterman-launch-server-request.png)
 ### Updating a game server
 ## Webserver
 ### Authentication
@@ -28,7 +29,7 @@ A great way to support running servers in multiple clouds is through kubernetes.
 
 ## Bootstrapping
 Once an instance is launched it needs to be bootstrapped in order to install the required dependencies to run a server and apply the necessary configuration. Letterman uses [Ansible](https://github.com/ansible/ansible) in order to perform bootstrapping actions.
-![Bootstrapping workflow](https://www.github.com/Dakarun/letterman/main/docs/img/letterman-bootstrapping.png)
+![Bootstrapping workflow](https://github.com/Dakarun/letterman/blob/main/docs/img/letterman-bootstrapping.png)
 
 ### Defining custom bootstrap actions
 Though it's becoming less common there are still many games which support mods. Since it's challenging to support mods or other customization for every single game we should instead offer a way for users to add custom bootstrapping actions to their servers.
@@ -38,7 +39,7 @@ The bot provides functionality to provision and manage servers, however the bot 
 
 ## Datastore
 Letterman relies on a datastore to keep track of the state of the servers running. Using a persistent datastore reduces the number of requests that need to be made to the configured provider. In addition persisting the data somewhere external to the Letterman processes will allow the API process to be run in a distributed manner if desired.
-![ERD](https://www.github.com/Dakarun/letterman/main/docs/img/letterman-db.png)
+![ERD](https://github.com/Dakarun/letterman/blob/main/docs/img/letterman-db.png)
 
 ### SQLite
 SQLite is only supported in local mode.
